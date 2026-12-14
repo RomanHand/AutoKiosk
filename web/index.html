@@ -85,10 +85,14 @@
 		ul li:hover {
 			background-color: #edf2f7;
 		}
+
+		small {
+			color: #718096;
+		}
 	</style>
 </head>
 <body>
-    <h1>Форма для ввода URL</h1>
+    <h1>Панель управления киоском (Chromium)</h1>
 	<form method="post" action="/">
 		<label for="url_input">Введите одну или несколько ссылок (через запятую или с новой строки):</label>
 		<textarea id="url_input" name="url" rows="4" style="width: 50%;" placeholder="Пример:
@@ -96,12 +100,25 @@
 	или
 	https://site1.ru, https://site2.ru"></textarea>
 		<br>
-		<small>Можно вводить сразу несколько ссылок: разделяйте их переносом строки или запятой.</small><br><br>
+		<small>Можно вводить сразу несколько ссылок: разделяйте их переносом строки или запятой. Каждая ссылка откроется в отдельном окне Chromium.</small><br><br>
 		<button type="submit" name="action" value="open">Открыть</button>
 		<button type="submit" name="action" value="close">Закрыть</button>
 		<button type="submit" name="action" value="reopen">Перезагрузить</button>
 	</form>
-    
+
+    <h2>Настройки прокси</h2>
+    <form method="post" action="/">
+        <label for="proxy_server">Адрес прокси-сервера:</label>
+        <input type="text" id="proxy_server" name="proxy_server" value="{{ proxy.proxy_server }}" placeholder="http://proxy.lan:3128 или socks5://proxy:1080">
+        <label for="proxy_bypass_list">Исключения (через запятую):</label>
+        <input type="text" id="proxy_bypass_list" name="proxy_bypass_list" value="{{ proxy.proxy_bypass_list }}" placeholder="localhost,127.0.0.1,*.corp">
+        <label for="proxy_pac_url">PAC-скрипт (заменяет адрес прокси-сервера):</label>
+        <input type="text" id="proxy_pac_url" name="proxy_pac_url" value="{{ proxy.proxy_pac_url }}" placeholder="http://pac.lan/proxy.pac">
+        <br>
+        <button type="submit" name="action" value="save_proxy">Сохранить</button>
+    </form>
+    <p><small>Настройки применяются при следующем открытии или перезагрузке страницы (крон-перезапуск каждый час подхватит их автоматически). Очистите все поля, чтобы отключить прокси. Прокси с авторизацией не поддерживается.</small></p>
+
     <h2>Избранное</h2>
     <ul>
         {% for favorite in favorites %}
