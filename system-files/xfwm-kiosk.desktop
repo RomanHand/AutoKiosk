@@ -1,6 +1,0 @@
-[Desktop Entry]
-Name=kiosk
-Comment=WebView Server
-Exec=/usr/local/bin/wv-server
-TryExec=/usr/local/bin/wv-server
-Icon=
