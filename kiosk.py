@@ -82,13 +82,15 @@ def build_command(binary, window, proxy_args):
     and profile_dir.
     """
     cmd = [binary, f"--user-data-dir={window['profile_dir']}"]
+    # Explicit geometry is required: the kiosk session has no window
+    # manager, so --kiosk/--start-fullscreen alone cannot fullscreen the
+    # window (EWMH hints have nobody to honor them). With a WM the
+    # geometry is simply overridden by fullscreen state.
+    cmd += [f"--window-position={window['x']},{window['y']}",
+            f"--window-size={window['width']},{window['height']}"]
     if window['fullscreen']:
-        # Single URL: true kiosk fullscreen, like deploy_kiosk.sh.
+        # Single URL: kiosk fullscreen on top of the explicit geometry.
         cmd.append("--kiosk")
-    else:
-        # Multiple URLs: tile windows across the screen.
-        cmd += [f"--window-position={window['x']},{window['y']}",
-                f"--window-size={window['width']},{window['height']}"]
     cmd.append(f"--app={window['url']}")
     cmd += KIOSK_FLAGS
     if os.path.isdir(EXTENSION_DIR):
